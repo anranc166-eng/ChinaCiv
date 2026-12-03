@@ -1,7 +1,5 @@
 # ChinaCiv · 文明中国
 
-![全国视图：六边形地形、河流、省名、城市旗标，右下角为南海诸岛附图](docs/images/hero-cn.jpg)
-
 > **本地图仅供个人学习，未申请审图号。** 国界、省界与南海断续线依据阿里云 DataV.GeoAtlas 行政区划数据
 > （源自高德开放平台，依据标准地图）绘制；邻国轮廓仅作背景，取自 Natural Earth（中国视角版）。
 
@@ -13,16 +11,9 @@ chinaciv 是一个**可视化作品（不是游戏）**：把真实的中华人�
 
 前端使用原生 ES 模块和 Canvas 2D，不需要 npm、构建步骤或 API 密钥。仓库附带可直接运行的地图和积分数据。
 
-<table>
-  <tr>
-    <td><img src="docs/images/south-cn.jpg" alt="华南与台湾：高速铁路、高速公路、港口和城市旗标，南海诸岛附图"></td>
-    <td><img src="docs/images/north-cn.jpg" alt="华北平原与长江下游：耕地、铁路网与城市"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/cityview-shenzhen.jpg" alt="深圳的城市界面：人口、GDP、三次产业与排名"></td>
-    <td><img src="docs/images/tibet-cn.jpg" alt="青藏高原、藏南地区与西南"></td>
-  </tr>
-</table>
+## 演示视频
+
+https://github.com/user-attachments/assets/54b58c5f-b22e-489d-aa36-1dc2fe53a84d
 
 ## 快速开始
 
