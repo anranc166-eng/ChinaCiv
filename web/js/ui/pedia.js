@@ -84,6 +84,9 @@ export function initPedia(data) {
       <p>把《文明》的产出对应到真实指标。<b>金币即地区生产总值（GDP）</b>：按当年价格计算的年度产出，计在生产发生的地方。
       其余产出的口径见下表（每项对所有城市使用同一口径；没有数据的城市留空）。</p>
       <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" ? "（GDP）" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
+      ${data.nation.yields.some((y) => y.unit === "points") ? `<p class="muted">科技名录：<a href="https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/t20260618_1441074.html" target="_blank" rel="noopener noreferrer">教育部</a>。
+      景区快照：<a href="https://www.atlasofchina.com/data/" target="_blank" rel="noopener noreferrer">Atlas of China</a>，
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>，已按地区汇总并与项目奇观合并。</p>` : ""}
       ${nScope}`],
     states: ["省份", () => `
       ${h2("terrain", "🗺️", "省份")}

@@ -24,20 +24,25 @@ export const SECTOR_ICON = { primary: ["y-food", "🌾"], secondary: ["y-product
 const panelEl = () => document.getElementById("city-panel");
 
 // Yield tiles; `ranks` (optional) adds "第 3 / 34 位" under each.
-export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
+export function yieldGrid(nation, yields, ranks = null, rankOf = 0, scoreDetails = null) {
   return nation.yields
     .map((y) => {
       const v = yields?.[y.key];
       const r = ranks?.[y.key];
+      const denominator = y.rankedStates ?? rankOf;
+      const details = scoreDetails?.[y.key]?.counts;
       const label = y.key === "gold" ? "GDP" : y.label;
       return `<div class="yield-tile" title="${esc(y.label)}${y.key === "gold" ? "（GDP）" : ""}：${esc(y.description || "")}">
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
         <div class="val" style="color:${esc(y.color)}">${yieldValue(y, v)}</div>
         <div class="lbl">${esc(label)}</div>
-        ${r ? `<div class="rank" title="在 ${rankOf} 个省级行政区中的排名（1 为最大）">第 ${r} / ${rankOf} 位</div>` : ""}</div>`;
+        ${details ? `<div class="rank">${esc(scoreCounts(details))}</div>` : ""}
+        ${r ? `<div class="rank" title="在 ${denominator} 个省级行政区中的排名（1 为最大）">第 ${r} / ${denominator} 位</div>` : ""}</div>`;
     })
     .join("");
 }
+
+export const scoreCounts = (counts) => Object.entries(counts || {}).map(([tier, n]) => `${tier} ${int(n)}`).join(" · ");
 
 // One "value ▲ national value" row. higherIsGood: true / false / null (neutral). No row when the value is unknown.
 export function statRow(ic, fallback, label, v, nv, fmt, higherIsGood) {

@@ -44,6 +44,7 @@ export const int = (n) => (n == null || Number.isNaN(n) ? "–" : Math.round(n).
 export const pct = (x, d = 1) => (x == null || Number.isNaN(x) ? "–" : (x * 100).toFixed(d) + "%");
 
 export function yieldValue(y, v) {
+  if (y?.unit === "points") return Number.isFinite(v) ? int(v) + " 分" : "–";
   return isMoneyUnit(y?.unit) ? money(v) : compact(v);
 }
 

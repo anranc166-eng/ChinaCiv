@@ -58,7 +58,7 @@ export function openStatePanel(idx, ctx) {
         ? `<div class="cp-pop">常住人口（${esc(nation.census_year || 2020)} 年七普）<b>${int(st.pop_census_2020)}</b><span class="muted">　${esc(nation.year || "")} 年数据暂缺</span></div>`
         : hasEcon ? `<div class="cp-pop muted">常住人口：无数据</div>` : "",
     sections: [
-      st.yields && { title: "产出 · 全国排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count)}</div>` },
+      st.yields && { title: "产出 · 全国排名", html: `<div class="yield-grid">${yieldGrid(nation, st.yields, st.ranks, count, st.scoreDetails)}</div>` },
       econ && { title: "经济", html: econ },
       sec && { title: "三次产业", html: sec },
       st.jobs && { title: "主要行业 · 从业人员", html: industries(st, nation, 8) },

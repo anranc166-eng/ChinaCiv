@@ -47,7 +47,7 @@ export function openCityPanel(city, ctx) {
         ? `<div class="cp-pop">常住人口（${esc(nation.census_year || 2020)} 年七普）<b>${int(city.pop_census_2020)}</b><span class="muted">　${esc(nation.year || "")} 年数据暂缺</span></div>`
         : `<div class="cp-pop muted">常住人口：无数据</div>`,
     sections: [
-      { title: "产出", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
+      { title: "产出", html: `<div class="yield-grid">${yieldGrid(nation, city.yields, null, 0, city.scoreDetails)}</div>` },
       econ && { title: "经济", html: econ },
       sec && { title: "三次产业", html: sec },
       city.jobs && { title: "就业结构 · 各行业从业人员", html: industries(city, nation) },

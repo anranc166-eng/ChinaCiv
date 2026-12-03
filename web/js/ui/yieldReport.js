@@ -42,6 +42,7 @@ export function fmtStat(def, v) {
   if (!fin(v)) return "–";
   if (isMoneyUnit(def.unit)) return money(v);
   if (def.unit === "rate") return pct(v);
+  if (def.unit === "points") return int(v) + " 分";
   return compact(v);
 }
 
@@ -56,7 +57,7 @@ export function statDefs(nation) {
     yield: y,
     unit: y.unit,
     description: y.description || "",
-    source: y.key === "gold" ? nation.gdp_vintage || nation.vintage || "" : nation.vintage || "",
+    source: y.source || (y.key === "gold" ? nation.gdp_vintage || nation.vintage || "" : nation.vintage || ""),
     value: y.key === "gold" ? n.gdp ?? n.yields?.gold ?? null : n.yields?.[y.key] ?? null,
   }));
   const popYear = n.population_year ?? nation?.year;
@@ -159,9 +160,37 @@ export function buildReport(key, { nation, states, cities, lenses, lensVintage }
   if (key === "population") reportPopulation(rep, n, st, metros);
   else if (key === "unemployment") reportUnemployment(rep, n, st, metros);
   else if (key === "gold") reportGold(rep, nation, n, st, metros);
+  else if (def.unit === "points") reportPoints(rep, def, n, st, metros);
   else if (isMoneyUnit(def.unit)) reportValue(rep, def, nation, n, st, metros);
   else reportJobs(rep, def, nation, n, st, metros);
   return rep;
+}
+
+function reportPoints(rep, def, n, states, cities) {
+  const key = def.key;
+  const data = n.scoreDetails?.[key];
+  if (!data) return;
+  const breakdown = Object.entries(def.yield.weights).map(([label, weight]) => {
+    const count = data.counts[label];
+    const value = count * weight;
+    return { label, value, sub: `${int(count)} × ${weight} 分`, text: fmtStat(def, value) };
+  });
+  rep.breakdown = {
+    title: "积分构成", groups: [{ rows: breakdown }],
+    note: data.provinceOnly ? `其中 ${int(data.provinceOnly)} 条只计入省级、未计入城市榜。` : "",
+  };
+  const rows = (items, limit = Infinity) => items
+    .filter(({ o }) => Number.isInteger(o.ranks?.[key]))
+    .sort((a, b) => a.o.ranks[key] - b.o.ranks[key] || String(a.ref).localeCompare(String(b.ref)))
+    .slice(0, limit)
+    .map(({ o, kind, ref, name, sub }) => ({
+      rank: o.ranks[key], value: o.yields[key], text: fmtStat(def, o.yields[key]), kind, ref, name, sub,
+    }));
+  rep.boards.statesNote = `覆盖 ${def.yield.rankedStates} 个省级行政区（不含港澳台）；同分并列。`;
+  rep.boards.modes = [{
+    id: "abs", label: "积分", hint: "城市榜显示前 20 个地图城市。",
+    states: rows(states), metros: rows(cities, 20),
+  }];
 }
 
 function reportPopulation(rep, n, st, metros) {

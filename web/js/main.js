@@ -2,6 +2,7 @@ import { Camera } from "./camera.js";
 import { prepareWorld, applyLens, stateIndex } from "./world.js";
 import * as mapRender from "./render/map.js";
 import { drawBanners, clearBannerCaches } from "./render/banners.js";
+import { applyScores } from "./app/scores.js";
 import { renderTopbar } from "./ui/topbar.js";
 import { showCellTooltip, showCityTooltip, showHtmlTooltip, hideTooltip } from "./ui/tooltip.js";
 import { initLensDock, formatLensValue, lensValueAt } from "./ui/lenses.js";
@@ -53,12 +54,13 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
-  const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
+  const [world, cities, nation, lenses, sources, resources, statesData, scoreData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     // Phase 1 publishes no lenses.json (county-level lenses are out of scope), so it is not requested at all.
-    Promise.resolve(null), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true),
+    Promise.resolve(null), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true), loadJSON("scores", true),
   ]);
   const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
+  applyScores(scoreData, nation, cities, statesData);
   const w = prepareWorld(world, cities, { resources });
   // Money is yuan (nation.json currency "CNY"); the US test data (no currency, gold in "usd") keeps dollars.
   setCurrency(nation.currency || ((nation.yields || []).some((y) => y.unit === "usd") ? "USD" : "CNY"));

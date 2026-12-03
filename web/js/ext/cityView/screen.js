@@ -151,9 +151,11 @@ function economy(m) {
   const yields = nat.yields.map((y) => {
     const v = c.yields?.[y.key];
     const rk = r[y.key];
+    const counts = c.scoreDetails?.[y.key]?.counts;
     return `<div class="cv-yield" style="--yc:${esc(y.color)}" title="${esc(y.label)}：${esc(y.description || "")}">
       <div class="ico">${glyph(y, 20)}</div><div class="val">${yieldValue(y, v)}</div>
       <div class="lbl">${esc(y.key === "gold" ? "GDP" : y.label)}</div>
+      ${counts ? `<div class="rk">${esc(Object.entries(counts).map(([tier, n]) => `${tier} ${int(n)}`).join(" · "))}</div>` : ""}
       ${rk != null ? `<div class="rk">第 ${rk} <small>/ ${countOf(cities, y.key)}</small></div>` : ""}</div>`;
   }).join("");
   const gi = m.gdpInds;

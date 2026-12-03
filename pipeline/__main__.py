@@ -125,6 +125,7 @@ def is_stale(mod: ModuleType) -> bool:
     if not outs or not all(p.exists() for p in outs):
         return True
     inputs = [output_path(r) for r in getattr(mod, "REQUIRES", [])]
+    inputs += list(getattr(mod, "EXTRA_INPUTS", ()))
     if not all(p.exists() for p in inputs):
         return True  # let build() fail with its own clear message
     inputs += helper_files(Path(mod.__file__))
